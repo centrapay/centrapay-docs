@@ -252,6 +252,8 @@ x-examples:
           discount: '600'
       connectionId: cn_9asd9k19
       paymentLinkId: pl_5srt998b
+      externalRef: OR-1234
+      terminalId: T-1234
   PaymentRequestResponse:
     value:
       id: VYowvZmuw3hbp1va9xqWx7

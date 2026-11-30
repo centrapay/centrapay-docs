@@ -32,7 +32,7 @@ const hasFields = fieldsHtml !== '';
         : <code class="font-mono text-sm leading-6 font-semibold break-all text-content-primary">{name}</code>}
       {(requirement || type) && (
         <span class="text-xs leading-6 text-content-tertiary">
-          {requirement && <span class:list={[required && 'font-medium']}>{requirement}</span>}
+          {requirement && <span class:list={[required && 'font-semibold text-content-accent']}>{requirement}</span>}
           {requirement && type && ' '}
           {type && (typeLink
             ? <a href={typeLink} class="underline decoration-dotted underline-offset-2 hover:text-content-primary">{type}</a>
