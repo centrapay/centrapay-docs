@@ -113,15 +113,18 @@ function mergedMemberRows(schema, models, stack) {
 
 const byName = (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
-// Rows for one schema's own and `allOf`-merged properties, alphabetical
-// whatever order the spec declares them in.
+// Required fields first, then the rest, each group alphabetical.
+const byRequiredThenName = (a, b) => (Number(!!b.isRequired) - Number(!!a.isRequired)) || byName(a, b);
+
+// Rows for one schema's own and `allOf`-merged properties, required first and
+// then alphabetical, whatever order the spec declares them in.
 function objectRows(schema, models, stack) {
   const required = new Set(schema?.required ?? []);
   return [
     ...mergedMemberRows(schema, models, stack),
     ...Object.entries(schema?.properties ?? {})
       .flatMap(([name, prop]) => propertyRow(name, prop, required.has(name), models, stack)),
-  ].sort(byName);
+  ].sort(byRequiredThenName);
 }
 
 // A copy of a JSON value with every object's keys in alphabetical order, so
@@ -477,7 +480,7 @@ export function getParameterProperties(parameters, models) {
       models,
       []
     )[0])
-    .sort(byName);
+    .sort(byRequiredThenName);
 }
 
 const isSuccess = code => /^2\d\d$/.test(code);

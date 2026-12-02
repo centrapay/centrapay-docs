@@ -94,7 +94,8 @@ ApiPage                      h1 title and intro
     inside their own box.
 - **Type copy.** Field types are short, muted text: `required string`,
   `optional array of objects`, `timestamp`. Request fields show
-  required/optional; model and response attributes don't.
+  required/optional, with "required" bold in the accent colour; model and
+  response attributes don't.
 - **Repeated styles** that every field carries (description text, the anchor
   icon) are named Tailwind utilities in `src/styles/api.css`, such as
   `api-rich-text`, rather than long class lists repeated thousands of times
