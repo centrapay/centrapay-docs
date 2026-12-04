@@ -1,4 +1,4 @@
-import flexsearch from 'flexsearch/dist/flexsearch.bundle.min.js';
+import flexsearch from 'flexsearch';
 
 // Relative importance of a match in each indexed field. A title hit should
 // always outrank an incidental mention in body content.
