@@ -3718,7 +3718,7 @@ __metadata:
     eslint-plugin-standard: "npm:^4.0.0"
     flexsearch: "npm:^0.7.43"
     github-slugger: "npm:^2.0.0"
-    glob: "npm:^9.0.0"
+    glob: "npm:^13.0.0"
     globals: "npm:^15.9.0"
     gray-matter: "npm:^4.0.3"
     httpsnippet: "npm:^3.0.1"
@@ -6094,7 +6094,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:^9.0.0, glob@npm:^9.3.2":
+"glob@npm:^9.3.2":
   version: 9.3.5
   resolution: "glob@npm:9.3.5"
   dependencies:
