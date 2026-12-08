@@ -34,11 +34,6 @@ properties:
   test:
     type: boolean
     description: Flag indicating merchant is for testing.
-  settlementConfig:
-    type: object
-    description: Merchant Settlement Config.
-    allOf:
-      - $ref: './settlement-config.yaml'
   type:
     type: string
     enum: [physical, e-commerce]

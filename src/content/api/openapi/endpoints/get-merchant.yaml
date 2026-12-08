@@ -59,8 +59,6 @@ put:
           properties:
             name:
               $ref: '../models/merchant-model.yaml#/properties/name'
-            settlementConfig:
-              $ref: '../models/merchant-model.yaml#/properties/settlementConfig'
             location:
               type: object
               x-type: location
@@ -76,8 +74,6 @@ put:
                 city: Auckland
                 postCode: '1010'
                 country: NZ
-              settlementConfig:
-                bankAccountId: WRhAxxWpTKb5U7pXyxQjjY
   responses:
     '200':
       description: Merchant updated
@@ -101,22 +97,7 @@ put:
                   country: NZ
                   postCode: '1010'
                   street: 125 Queen Street
-                settlementConfig:
-                  bankAccountId: WRhAxxWpTKb5U7pXyxQjjY
                 createdAt: '2021-09-12T01:11:22.491Z'
                 updatedAt: '2021-11-12T01:17:46.499Z'
                 createdBy: 'crn:WIj211vFs9cNACwBb04vQw:api-key:MyApiKey'
                 updatedBy: 'crn:WIj211vFs9cNACwBb04vQw:api-key:MyApiKey'
-    '403':
-      description: Forbidden
-      content:
-        application/json:
-          schema:
-            $ref: '../index.yaml#/components/schemas/ApiError'
-          examples:
-            BANK_ACCOUNT_MISMATCH:
-              description: The bank account in the settlement config does not belong to the same account.
-              value:
-                statusCode: 403
-                error: Forbidden
-                message: BANK_ACCOUNT_MISMATCH
