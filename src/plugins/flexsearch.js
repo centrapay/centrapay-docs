@@ -1,6 +1,6 @@
 import fs from 'fs/promises';
 import { basename } from 'path';
-import glob from 'glob';
+import { globSync } from 'glob';
 import Slugger from 'github-slugger';
 import grayMatter from 'gray-matter';
 import { load as loadYaml } from 'js-yaml';
@@ -431,7 +431,7 @@ async function loadYamlFile(filepath) {
 
 async function loadYamlDir(dir) {
   const files = {};
-  for (const filepath of glob.sync(`${OPENAPI_DIR}/${dir}/*.yaml`).sort()) {
+  for (const filepath of globSync(`${OPENAPI_DIR}/${dir}/*.yaml`).sort()) {
     files[basename(filepath, '.yaml')] = await loadYamlFile(filepath);
   }
   return files;
@@ -452,7 +452,7 @@ export async function createOpenApiIndexEntries() {
 
 export async function createFlexsearchIndexData({ includeDrafts = true } = {}) {
   const entries = [];
-  for (const filepath of glob.sync('src/content/**/*.mdoc').sort()) {
+  for (const filepath of globSync('src/content/**/*.mdoc').sort()) {
     const { data: frontMatter, content } = grayMatter(await fs.readFile(filepath));
     if (isExcluded(frontMatter, includeDrafts)) {
       continue;

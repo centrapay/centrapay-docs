@@ -3707,7 +3707,7 @@ __metadata:
     eslint-plugin-standard: "npm:^4.0.0"
     flexsearch: "npm:^0.7.43"
     github-slugger: "npm:^2.0.0"
-    glob: "npm:^9.0.0"
+    glob: "npm:^14.0.6"
     globals: "npm:^15.9.0"
     gray-matter: "npm:^4.0.3"
     httpsnippet: "npm:^3.0.1"
