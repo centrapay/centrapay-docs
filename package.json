@@ -37,7 +37,7 @@
     "eslint-plugin-standard": "^4.0.0",
     "flexsearch": "^0.7.43",
     "github-slugger": "^2.0.0",
-    "glob": "^9.0.0",
+    "glob": "^14.0.6",
     "globals": "^15.9.0",
     "gray-matter": "^4.0.3",
     "httpsnippet": "^3.0.1",
@@ -54,7 +54,12 @@
   },
   "resolutions": {
     "form-data@npm:4.0.0": "4.0.6",
-    "postcss-selector-parser@npm:6.0.10": "6.1.5"
+    "postcss-selector-parser@npm:6.0.10": "6.1.5",
+    "glob@npm:^13.0.0": "^14.0.6",
+    "minimatch@npm:^10.2.2": "^11.0.10",
+    "minimatch@npm:^8.0.2": "^11.0.10",
+    "minimatch@npm:^9.0.4": "^11.0.10",
+    "tar@npm:^7.5.2": "^8.0.2"
   },
   "packageManager": "yarn@4.5.1"
 }
