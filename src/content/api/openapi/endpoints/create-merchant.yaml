@@ -27,8 +27,6 @@ post:
               type: boolean
               x-deprecated: true
               description: Ignored. A Merchant is a test merchant if its owning [Account](/api/accounts) is a test account.
-            settlementConfig:
-              $ref: '../models/merchant-model.yaml#/properties/settlementConfig'
             type:
               $ref: '../models/merchant-model.yaml#/properties/type'
             location:
@@ -70,12 +68,6 @@ post:
           schema:
             $ref: '../index.yaml#/components/schemas/ApiError'
           examples:
-            BANK_ACCOUNT_MISMATCH:
-              description: The bank account in the settlement config does not belong to the same account.
-              value:
-                statusCode: 403
-                error: Forbidden
-                message: BANK_ACCOUNT_MISMATCH
             ACCOUNT_REGION_MISMATCH:
               description: The merchant's "country" does not match the "region" on the Account.
               value:
