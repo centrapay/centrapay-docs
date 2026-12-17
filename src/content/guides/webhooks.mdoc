@@ -9,7 +9,7 @@ nav:
 
 ## Overview
 
-Webhooks allow you to subscribe to events occurring within our system and receive real-time notifications. Instead of polling the API for updates, your server can automatically receive a notification whenever a relevant event takes place.
+Webhooks allow you to subscribe to events occurring within our system and receive notifications about events on your account. Instead of polling the API for updates, your server can automatically receive a notification whenever a relevant event takes place.
 
 Events are triggered when an API resource changes. For example: A `payment-request:paid` event is triggered when a Payment Request is successfully paid. Your webhook endpoint will then receive a `payment-request:paid` notification shortly after.
 
@@ -19,9 +19,7 @@ To see the list of notifications, see [here](/api/notifications#notification-typ
 
 ## Creating a Webhook
 
-To create a Webhook and subscribe to notifications, please contact [support@centrapay.com](mailto:support@centrapay.com). You should provide:
-- Your Webhook endpoint URL
-- The list of notification types that you wish to subscribe to
+Create a Webhook in the Centrapay business portal under Developers → Webhooks, or with the [Webhook Subscriptions API](/api/webhook-subscriptions). Account owners can manage an Account's Webhooks.
 
 ## Best Practices
 
@@ -112,9 +110,7 @@ We recommend using an asynchronous queue to handle incoming Webhook notification
 
 ### Handling Retries
 
-Failed notifications are retried for up to two weeks, with exponential backoff for failures.
-
-We guarantee that notifications will be delivered at least once to your Webhook. However, we do not guarantee delivery order, nor do we guarantee that each notification will be delivered only once.
+Centrapay guarantees at-least-once delivery: failed webhooks are retried with exponential backoff for up to 14 days. Webhooks may be delayed, duplicated or arrive out of order, so don't rely on them for real-time payment confirmation. Use the payment request API at the point of sale, and treat webhooks as a reliable follow-up.
 
 To prevent duplicate processing, log notification IDs and check for duplicates before handling them.
 
