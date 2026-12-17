@@ -1,0 +1,25 @@
+title: Webhook Subscriptions
+description: Webhook Subscription endpoints
+nav:
+  path: Webhooks
+  order: 2
+intro: |
+  A Webhook Subscription sends a webhook to your URL whenever one of its topics happens on a Centrapay
+  [Account](/api/accounts). See the [Webhooks guide](/guides/webhooks) for how to verify that a webhook came from
+  Centrapay.
+
+  An Account can have up to 5 active Webhook Subscriptions. Inactive ones don't count towards the limit and can be
+  reactivated. Several Webhook Subscriptions can share a topic, and each one gets its own delivery.
+
+  Every webhook body is a [Notification](/api/notifications) with `id`, `type`, `accountId`, `test`, `createdAt` and
+  `data`.
+
+  Centrapay guarantees at-least-once delivery: failed webhooks are retried with exponential backoff for up to 14 days.
+  Webhooks may be delayed, duplicated or arrive out of order, so don't rely on them for real-time payment
+  confirmation. Use the payment request API at the point of sale, and treat webhooks as a reliable follow-up.
+sections:
+  - endpoint: createWebhookSubscription
+  - endpoint: listWebhookSubscriptions
+  - endpoint: setWebhookSubscriptionUrl
+  - endpoint: setWebhookSubscriptionTopics
+  - endpoint: setWebhookSubscriptionStatus

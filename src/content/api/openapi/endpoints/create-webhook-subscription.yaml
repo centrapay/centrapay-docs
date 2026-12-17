@@ -1,0 +1,116 @@
+post:
+  x-method: POST
+  x-path: /api/accounts/{accountId}/webhook-subscriptions
+  operationId: createWebhookSubscription
+  summary: Create a Webhook Subscription
+  description: >-
+    This endpoint allows you to create a Webhook Subscription. It starts `active`. Subscribing to a topic that isn't
+    one of the topics listed on the `topics` field returns a 400.
+  tags:
+    - webhook-subscriptions
+  parameters:
+    - name: accountId
+      in: path
+      required: true
+      schema:
+        type: string
+      example: Jaim1Cu1Q55uooxSens6yk
+      description: The Account id.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - url
+            - topics
+          properties:
+            url:
+              $ref: '../models/webhook-subscription.yaml#/properties/url'
+            topics:
+              $ref: '../models/webhook-subscription.yaml#/properties/topics'
+        examples:
+          default:
+            value:
+              url: https://example.com/webhooks/centrapay
+              topics:
+                - payment-request:paid
+                - payment-request:refund-completed
+  responses:
+    '200':
+      description: Webhook Subscription created
+      content:
+        application/json:
+          schema:
+            $ref: '../models/webhook-subscription.yaml'
+          examples:
+            default:
+              value:
+                id: M5kQqp1yS9dKjQ8vXdC3aT
+                accountId: Jaim1Cu1Q55uooxSens6yk
+                url: https://example.com/webhooks/centrapay
+                topics:
+                  - payment-request:paid
+                  - payment-request:refund-completed
+                status: active
+                createdAt: '2026-12-01T22:32:56.631Z'
+                createdBy: crn:WIj211vFs9cNACwBb04vQw:api-key:AdminKey
+                updatedAt: '2026-12-01T22:32:56.631Z'
+                updatedBy: crn:WIj211vFs9cNACwBb04vQw:api-key:AdminKey
+    '400':
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: ../index.yaml#/components/schemas/ApiError
+          examples:
+            WEBHOOK_LISTENER_LIMIT_REACHED:
+              description: The Account already has 5 active Webhook Subscriptions. Set one to `inactive` first.
+              value:
+                statusCode: 400
+                error: Bad Request
+                message: WEBHOOK_LISTENER_LIMIT_REACHED
+get:
+  x-method: GET
+  x-path: /api/accounts/{accountId}/webhook-subscriptions
+  operationId: listWebhookSubscriptions
+  summary: List Webhook Subscriptions
+  description: This endpoint allows you to list all Webhook Subscriptions for an Account, both active and inactive.
+  tags:
+    - webhook-subscriptions
+  parameters:
+    - name: accountId
+      in: path
+      required: true
+      schema:
+        type: string
+      example: Jaim1Cu1Q55uooxSens6yk
+      description: The Account id.
+  responses:
+    '200':
+      description: Webhook Subscriptions listed
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              items:
+                type: array
+                items:
+                  $ref: '../models/webhook-subscription.yaml'
+          examples:
+            default:
+              value:
+                items:
+                  - id: M5kQqp1yS9dKjQ8vXdC3aT
+                    accountId: Jaim1Cu1Q55uooxSens6yk
+                    url: https://example.com/webhooks/centrapay
+                    topics:
+                      - payment-request:paid
+                      - payment-request:refund-completed
+                    status: active
+                    createdAt: '2026-12-01T22:32:56.631Z'
+                    createdBy: crn:WIj211vFs9cNACwBb04vQw:api-key:AdminKey
+                    updatedAt: '2026-12-01T22:32:56.631Z'
+                    updatedBy: crn:WIj211vFs9cNACwBb04vQw:api-key:AdminKey
