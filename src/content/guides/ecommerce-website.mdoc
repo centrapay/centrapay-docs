@@ -18,7 +18,7 @@ Please refer to the README.md file for configuration instructions.
 
 ## Backend Server
 
-Both the redirect and popup methods require a backend server to securely call the Centrapay API using your API key. The client-side examples in this guide call this server at `/api/payment-requests`, which proxies the request to Centrapay so your API key is never exposed to the browser.
+Both the redirect and popup methods require a backend server to securely call the Centrapay API using your API key. The client-side examples in this guide call this server at `/api/payment-requests`, which proxies the request to Centrapay so your API key is never exposed to the browser. The server must derive the payment amount, currency and `configId` from its own order state; never trust amounts or merchant configuration supplied by the browser.
 
 ```javascript title="Server-side — Node.js/Express"
 import express from 'express';
@@ -30,7 +30,30 @@ const centrapayBaseUrl = 'https://service.centrapay.com/api';
 const app = express();
 app.use(express.json());
 
+// Replace this with a lookup in your own order database.
+const orders = new Map();
+async function getOrderById(orderId) {
+  return orders.get(orderId);
+}
+
+const createPaymentRequestFields = new Set([
+  'orderId',
+  'redirectPaidUrl',
+  'redirectCancelUrl',
+]);
+
 app.post('/api/payment-requests', async (req, res) => {
+  const unexpectedFields = Object.keys(req.body).filter((key) => !createPaymentRequestFields.has(key));
+  if (unexpectedFields.length > 0) {
+    return res.status(400).json({ error: 'UNSUPPORTED_FIELDS' });
+  }
+
+  const { orderId, redirectPaidUrl, redirectCancelUrl } = req.body;
+  const order = await getOrderById(orderId);
+  if (!order) {
+    return res.status(404).json({ error: 'ORDER_NOT_FOUND' });
+  }
+
   try {
     const response = await fetch(`${centrapayBaseUrl}/payment-requests`, {
       method: 'POST',
@@ -39,8 +62,12 @@ app.post('/api/payment-requests', async (req, res) => {
         'X-Api-Key': CENTRAPAY_MERCHANT_API_KEY,
       },
       body: JSON.stringify({
+        // Derive amount, currency and configId on the server from trusted order state.
         configId: CENTRAPAY_MERCHANT_CONFIG_ID,
-        ...req.body,
+        value: { amount: order.totalAmount, currency: order.currency },
+        externalRef: order.id,
+        redirectPaidUrl,
+        redirectCancelUrl,
       }),
     });
     const json = await response.json();
@@ -51,17 +78,29 @@ app.post('/api/payment-requests', async (req, res) => {
   }
 });
 
-app.get('/api/payment-requests/:paymentRequestId', async (req, res) => {
+app.get('/api/orders/:orderId/payment-status', async (req, res) => {
+  const order = await getOrderById(req.params.orderId);
+  const paymentRequestId = req.query.paymentRequestId;
+  if (!order || !paymentRequestId) {
+    return res.status(400).json({ error: 'INVALID_REQUEST' });
+  }
+
   try {
     const response = await fetch(
-      `${centrapayBaseUrl}/payment-requests/${req.params.paymentRequestId}`,
+      `${centrapayBaseUrl}/payment-requests/${paymentRequestId}`,
       { headers: { 'X-Api-Key': CENTRAPAY_MERCHANT_API_KEY } },
     );
-    const json = await response.json();
-    res.status(response.status).json(json);
+    const paymentRequest = await response.json();
+    const paid = response.ok
+      && paymentRequest.status === 'paid'
+      && paymentRequest.externalRef === order.id
+      && paymentRequest.configId === CENTRAPAY_MERCHANT_CONFIG_ID
+      && paymentRequest.value?.amount === order.totalAmount
+      && paymentRequest.value?.currency === order.currency;
+    res.status(paid ? 200 : 409).json({ paid });
   } catch (error) {
-    console.error('Failed to get payment request:', error);
-    res.status(500).json({ error: 'Failed to get payment request.' });
+    console.error('Failed to verify payment request:', error);
+    res.status(500).json({ error: 'Failed to verify payment request.' });
   }
 });
 ```
@@ -126,7 +165,7 @@ autonumber
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        value: { amount: '100', currency: 'NZD' }, // amount in cents ($1.00)
+        orderId: 'order-123', // amount comes from the server-side order
         redirectPaidUrl: 'https://example.com/paid',
         redirectCancelUrl: 'https://example.com/cancel',
       }),
@@ -144,9 +183,9 @@ autonumber
     - If the Payment Request is `paid`, they are redirected to the `redirectPaidUrl` with the `paymentRequestId` appended as a HTTP query parameter.
     - If the Payment Request is `cancelled` or `expired`, they are redirected to the `redirectCancelUrl` with the `paymentRequestId` appended as a HTTP query parameter.
 
-4. On your redirect pages, read the `paymentRequestId` query parameter and [Get the Payment Request](/api/payment-requests/get-a-payment-request/) to confirm its status.
+4. On your redirect pages, read the `paymentRequestId` query parameter and ask your backend to verify the payment before fulfilling the order. Your backend must fetch the Payment Request server-side and check that its status is `paid`, its `value` matches the stored order total and currency, and it is bound to your order and merchant config (for example via `externalRef` and `configId`).
 
-    - If the Payment Request is `paid`, you can show the customer the order confirmation page.
+    - If the Payment Request is `paid` and matches the order, you can show the customer the order confirmation page.
     - If the Payment Request is `cancelled` or `expired`, the payment was not completed.
     - If the Payment Request is still `new`, the payment was not completed and you are responsible for [Voiding the Payment Request](/api/payment-requests/void-a-payment-request/).
 
@@ -220,7 +259,7 @@ autonumber
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              value: { amount: '100', currency: 'NZD' }, // amount in cents ($1.00)
+              orderId: 'order-123', // amount comes from the server-side order
             }),
           });
           const paymentRequest = await response.json();
@@ -230,10 +269,10 @@ autonumber
           return paymentRequest;
         },
         async onComplete(data) {
-          const response = await fetch(`/api/payment-requests/${data.paymentRequestId}`);
-          const paymentRequest = await response.json();
-          if (paymentRequest.status === 'new') {
-            // Void Payment Request
+          const response = await fetch(`/api/orders/order-123/payment-status?paymentRequestId=${encodeURIComponent(data.paymentRequestId)}`);
+          const result = await response.json();
+          if (result.paid) {
+            // Fulfil the order after the server has verified the paid amount and merchant config.
           }
         },
       });
@@ -259,9 +298,9 @@ autonumber
 
         This callback is triggered when the checkout process finishes or the customer closes the payment popup.
         Your callback will receive a `data` object containing the Payment Request ID.
-        You are expected to [Get the Payment Request](/api/payment-requests/get-a-payment-request/) and act on its status.
+        Verify the payment on your backend before fulfilling the order: check that the Payment Request is `paid`, its `value` matches your stored order total and currency, and it is bound to your order and merchant config.
 
-        - If the Payment Request is `paid`, you can redirect the customer to the order confirmation page.
+        - If the Payment Request is `paid` and matches the order, you can redirect the customer to the order confirmation page.
         - If the Payment Request is `cancelled` or `expired`, the payment was not completed.
         - If the Payment Request is `new`, you are responsible for [Voiding the Payment Request](/api/payment-requests/void-a-payment-request/).
 
