@@ -16,6 +16,9 @@ properties:
   accountId:
     type: string
     description: The [Account](/api/accounts/) that owns the [Merchant](/api/merchants).
+  externalMerchantId:
+    type: string
+    description: The id the Asset Program uses for the Merchant in its own systems. Only present when set.
   enabled:
     type: boolean
     description: '`true` if the Asset Program Config is enabled for payments.'
@@ -31,6 +34,30 @@ properties:
           description: Enabled, approved and the membership is active, so the merchant accepts the Asset Program's payments.
         - name: "inactive"
           description: Not accepting payments, because it is disabled, not approved, or the membership is not active.
+  approvalStatus:
+    type: string
+    enum: [approved, review, rejected]
+    description: Centrapay's approval decision for the Asset Program Config. Only present once a decision has been made.
+    x-values:
+      entries:
+        - name: "approved"
+          description: Approved.
+        - name: "review"
+          description: Waiting for a manual review.
+        - name: "rejected"
+          description: Rejected.
+  ownerApprovalStatus:
+    type: string
+    enum: [approved, review, rejected]
+    description: The Asset Program owner's approval decision for the Asset Program Config. Only present once a decision has been made.
+    x-values:
+      entries:
+        - name: "approved"
+          description: Approved.
+        - name: "review"
+          description: Waiting for the Asset Program owner to review.
+        - name: "rejected"
+          description: Rejected.
   test:
     type: boolean
     description: '`true` if the Asset Program Config is for testing purposes only.'
