@@ -1,0 +1,54 @@
+post:
+  x-method: POST
+  x-path: /api/webhook-subscriptions/{webhookSubscriptionId}/set-topics
+  operationId: setWebhookSubscriptionTopics
+  summary: Set Webhook Subscription Topics
+  description: This endpoint allows you to replace the topics a Webhook Subscription receives. Subscribing to a topic that isn't one of the topics listed on the `topics` field returns a 400.
+  tags:
+    - webhook-subscriptions
+  parameters:
+    - name: webhookSubscriptionId
+      in: path
+      required: true
+      schema:
+        type: string
+      example: M5kQqp1yS9dKjQ8vXdC3aT
+      description: The Webhook Subscription id.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - topics
+          properties:
+            topics:
+              $ref: '../models/webhook-subscription.yaml#/properties/topics'
+        examples:
+          default:
+            value:
+              topics:
+                - payment-request:paid
+                - payment-request:refund-initiated
+  responses:
+    '200':
+      description: Webhook Subscription topics set
+      content:
+        application/json:
+          schema:
+            $ref: '../models/webhook-subscription.yaml'
+          examples:
+            default:
+              value:
+                id: M5kQqp1yS9dKjQ8vXdC3aT
+                accountId: Jaim1Cu1Q55uooxSens6yk
+                url: https://example.com/webhooks/centrapay
+                topics:
+                  - payment-request:paid
+                  - payment-request:refund-initiated
+                status: active
+                createdAt: '2026-12-01T22:32:56.631Z'
+                createdBy: crn:WIj211vFs9cNACwBb04vQw:api-key:AdminKey
+                updatedAt: '2026-12-02T03:10:12.114Z'
+                updatedBy: crn:WIj211vFs9cNACwBb04vQw:user:12345

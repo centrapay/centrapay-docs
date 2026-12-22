@@ -1,0 +1,52 @@
+post:
+  x-method: POST
+  x-path: /api/webhook-subscriptions/{webhookSubscriptionId}/set-url
+  operationId: setWebhookSubscriptionUrl
+  summary: Set Webhook Subscription URL
+  description: This endpoint allows you to change the URL a Webhook Subscription sends webhooks to.
+  tags:
+    - webhook-subscriptions
+  parameters:
+    - name: webhookSubscriptionId
+      in: path
+      required: true
+      schema:
+        type: string
+      example: M5kQqp1yS9dKjQ8vXdC3aT
+      description: The Webhook Subscription id.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - url
+          properties:
+            url:
+              $ref: '../models/webhook-subscription.yaml#/properties/url'
+        examples:
+          default:
+            value:
+              url: https://example.com/webhooks/centrapay-v2
+  responses:
+    '200':
+      description: Webhook Subscription URL set
+      content:
+        application/json:
+          schema:
+            $ref: '../models/webhook-subscription.yaml'
+          examples:
+            default:
+              value:
+                id: M5kQqp1yS9dKjQ8vXdC3aT
+                accountId: Jaim1Cu1Q55uooxSens6yk
+                url: https://example.com/webhooks/centrapay-v2
+                topics:
+                  - payment-request:paid
+                  - payment-request:refund-completed
+                status: active
+                createdAt: '2026-12-01T22:32:56.631Z'
+                createdBy: crn:WIj211vFs9cNACwBb04vQw:api-key:AdminKey
+                updatedAt: '2026-12-02T03:10:12.114Z'
+                updatedBy: crn:WIj211vFs9cNACwBb04vQw:user:12345

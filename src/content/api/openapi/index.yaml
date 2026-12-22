@@ -68,6 +68,8 @@ tags:
     description: "Tokens"
   - name: api-keys
     description: "API Keys"
+  - name: webhook-subscriptions
+    description: "Webhook Subscriptions"
   - name: wallet-assets
     description: "Wallet Assets"
   - name: batches
@@ -352,6 +354,14 @@ paths:
     $ref: './endpoints/create-api-key.yaml'
   /api/accounts/{accountId}/api-keys/{apiKeyName}:
     $ref: './endpoints/update-api-key.yaml'
+  /api/accounts/{accountId}/webhook-subscriptions:
+    $ref: './endpoints/create-webhook-subscription.yaml'
+  /api/webhook-subscriptions/{webhookSubscriptionId}/set-url:
+    $ref: './endpoints/set-webhook-subscription-url.yaml'
+  /api/webhook-subscriptions/{webhookSubscriptionId}/set-topics:
+    $ref: './endpoints/set-webhook-subscription-topics.yaml'
+  /api/webhook-subscriptions/{webhookSubscriptionId}/set-status:
+    $ref: './endpoints/set-webhook-subscription-status.yaml'
   /api/wallet-assets:
     $ref: './endpoints/create-wallet-asset.yaml'
   /api/wallets/{walletId}/transactions:

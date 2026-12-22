@@ -1,0 +1,50 @@
+x-title: Webhook Subscription Model
+type: object
+properties:
+  id:
+    type: string
+    description: The Webhook Subscription's unique identifier.
+  accountId:
+    type: string
+    description: The id of the Centrapay [Account](/api/accounts) the Webhook Subscription belongs to.
+  url:
+    type: string
+    description: >-
+      The URL that webhooks are sent to. Must use `https` with a public hostname. IP addresses, `localhost` and URLs with
+      embedded credentials aren't allowed.
+  topics:
+    type: array
+    items:
+      type: string
+    description: >-
+      The [notification types](/api/notifications#notification-types) the Webhook Subscription receives. You can
+      subscribe to `payment-request:paid`, `payment-request:refund-initiated`, `payment-request:refund-completed` and
+      `sales-channel-config:created`.
+  status:
+    type: string
+    enum: [active, inactive]
+    description: Whether the Webhook Subscription receives webhooks.
+    x-values:
+      entries:
+        - name: "active"
+          description: Webhooks are sent to the URL.
+        - name: "inactive"
+          description: No webhooks are sent. Doesn't count towards the limit of 5 active Webhook Subscriptions.
+  createdAt:
+    type: string
+    format: date-time
+    x-type: timestamp
+    description: When the Webhook Subscription was created.
+  createdBy:
+    type: string
+    x-type: crn
+    description: The User or API Key that created the Webhook Subscription.
+  updatedAt:
+    type: string
+    format: date-time
+    x-type: timestamp
+    description: When the Webhook Subscription was last updated.
+  updatedBy:
+    type: string
+    x-type: crn
+    description: The User or API Key that last updated the Webhook Subscription.
