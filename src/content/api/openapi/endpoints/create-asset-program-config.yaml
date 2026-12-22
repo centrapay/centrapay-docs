@@ -28,6 +28,11 @@ post:
             merchantId:
               type: string
               description: The id of the [Merchant](/api/merchants) to associate with the config.
+            externalMerchantId:
+              type: string
+              pattern: '^[a-zA-Z0-9]+$'
+              maxLength: 12
+              description: The Merchant's id in the Asset Program owner's system. Alphanumeric, up to 12 characters.
         examples:
           default:
             value:

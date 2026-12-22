@@ -22,7 +22,27 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../models/asset-program-config.yaml
+            allOf:
+              - $ref: ../models/asset-program-config.yaml
+              - type: object
+                properties:
+                  merchant:
+                    type: object
+                    description: Details of the [Merchant](/api/merchants) the Config is for.
+                    properties:
+                      id:
+                        type: string
+                        description: The unique identifier of the Merchant.
+                      name:
+                        $ref: ../models/merchant-model.yaml#/properties/name
+                      type:
+                        $ref: ../models/merchant-model.yaml#/properties/type
+                      categoryCode:
+                        $ref: ../models/merchant-model.yaml#/properties/categoryCode
+                      location:
+                        type: object
+                        x-type: location
+                        description: Physical Location of the Merchant.
           examples:
             default:
               value:
@@ -38,3 +58,10 @@ get:
                 createdBy: crn::user:b657195e-dc2f-11ea-8566-e7710d592c99
                 updatedAt: '2021-08-25T00:02:49.488Z'
                 updatedBy: crn::user:b657195e-dc2f-11ea-8566-e7710d592c99
+                approvalStatus: approved
+                ownerApprovalStatus: approved
+                merchant:
+                  id: 5ee0c486308f590260d9a07f
+                  name: Centrapay Cafe
+                  type: physical
+                  categoryCode: '5812'
