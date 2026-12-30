@@ -4,7 +4,7 @@ get:
   operationId: searchMerchants
   summary: Search Merchants
   description: |
-    Returns a [paginated](/api/pagination) response of Merchant Search Results that match the search query. This endpoint does not require [Auth](/api/auth); if auth is provided, each loyalty program in the results also includes `isMember`.
+    Returns a [paginated](/api/pagination) response of Merchant Search Results that match the search query. This endpoint requires [Auth](/api/auth). Each loyalty program in the results also includes `isMember`, which says whether the authenticated account is a member.
   tags:
     - merchants
   parameters:
